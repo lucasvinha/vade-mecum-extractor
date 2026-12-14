@@ -4,23 +4,31 @@ Lista única e ordenada do que falta. A ordem é a prioridade sugerida; o dono d
 escolher outro item. O *como* fica no ADR ou na spec citada, não aqui. O estado real se confere
 no git e no código. O número de um item nunca muda; o novo pega o próximo livre.
 
-A implementação segue os **marcos** M1–M10, nesta ordem: cada um parte do anterior. Marco é um
-item grande da fila e vira uma spec (`/spec <item>`), fatiada em fases de um commit (`/fase`).
+A implementação seguia os **marcos** M1–M10; desde o ADR-007, os itens 24 e 14 vêm antes do
+M7. Marco é um item grande da fila e vira uma spec (`/spec <item>`), fatiada em fases de um commit (`/fase`).
 O número do marco acompanha a ordem; o do item, não. Das pendências de requisito, P1 e P2 foram
 confirmadas, P3 foi decidida no M4 (pergunta 5) e P4–P7 estão em "Riscos acompanhados".
 
 ## Agora
 
 - **Em curso:** nada.
-- **Próximo sugerido:** M7 (item 13), pelo `/spec`. Cada perfil novo destrava a matéria da norma
-  no `/vade-mecum`, que agora sai pela curadoria e pelo `renderizar` (ADR-006).
-- **Meta:** a base do CP no M4 e as normas do edital que estão no Planalto no M7. Prova em
-  14/03/2027. Do Planalto: CP, CPP, CPC, CC, LINDB, CF e Leis 9.099, 8.429, 6.830 e 13.146. Fora
-  dele, no M9: NSCGJ, Leis SP 10.261 e 11.608 e Res. CNJ 354. Os artigos de cada tópico estão em
-  [claude/topicos-oj2026.json](../claude/topicos-oj2026.json).
+- **Próximo sugerido:** item 24 (reestruturação em três pacotes, ADR-007), pela spec
+  `docs/processo/specs/tres-pacotes.md`; depois o item 14, pelo `/spec`.
+- **Meta:** nenhuma data. A prova do OJ 2026 foi cancelada (2026-12-14); o projeto não se liga a
+  concurso (ADR-007). As normas e os tópicos do OJ ficam como instância de dados, em
+  [claude/topicos-oj2026.json](../claude/topicos-oj2026.json) e `dados/*/oj26/`.
 
 ## Fila
 
+- [ ] **24. Três pacotes independentes (ADR-007).** `estudo.comum`, `estudo.leis`,
+      `estudo.questoes` e `estudo.vademecum`, sem import cruzado entre os três últimos e sem
+      concurso no código. Move o código sem mudar o JSON: a sincronia de `dados/` e o snapshot
+      provam. Spec: [processo/specs/tres-pacotes.md](processo/specs/tres-pacotes.md).
+- [ ] **14. Extrator de questões.** Pacote `estudo.questoes` (ADR-007). Entrada: PDF ou markdown
+      com as questões; primeira fonte, a seção de questões dos PDFs de aula do Estratégia
+      (amostra a trazer pelo operador). Saída `questoes/1`, genérico, com o `comentario` do
+      professor literal e só a `materia` (sem tópico). Certo/Errado: decidir sobre a amostra.
+      Material comercial: a fixture é um enxerto de poucas páginas. Depende do item 24.
 - [ ] **M7 · 13. Perfis das normas do Planalto.** `cpp`, `cpc`, `cc` (com a LINDB, DL 4.657),
       `cf` e as Leis 9.099, 8.429, 6.830 e 13.146. Um perfil por fase, cada um com casos de
       aceite novos e enxerto real. A conferir na spec: milhar no HTML (`Art. 1.072`, P13), a CF
@@ -44,13 +52,8 @@ confirmadas, P3 foi decidida no M4 (pergunta 5) e P4–P7 estão em "Riscos acom
 - [ ] **M9 · 9. PDF.** `fontes/pdf.py`, `segmentador.py`, perfis `nscgj` e `lei_sp`. Aceite:
       A9–A12. NSCGJ e Lei SP 10.261 vêm em PDF, com o recorte trazido pelo operador
       (2026-10-31). Lei SP 11.608 e Res. CNJ 354 também não estão no Planalto e já estão no PDF
-      analisado (P5 de [negocio/fontes.md](negocio/fontes.md)); origem a confirmar. O leitor é
-      também pré-requisito do M10.
-- [ ] **M10 · 14. Extrator de questões.** PDF de cursinho (questão, alternativas, gabarito embaixo
-      ou em anexo) → `questoes-oj/1` ([schema-questoes-json.md](schema-questoes-json.md)).
-      Fixture: enxerto de duas páginas. Antes da spec: ADR de escopo (subpacote neste repositório
-      ou repositório próprio).
-
+      analisado (P5 de [negocio/fontes.md](negocio/fontes.md)); origem a confirmar. O leitor de
+      PDF do item 14 nasce em `estudo.questoes` e sobe para `estudo.comum` aqui (ADR-007).
 - [ ] **23. Correções de extração vistas na Etapa 3.** Conferir no extrator, caso a caso, se
       ainda ocorrem e se são da fonte (texto legal literal) ou do parser: notas duplicadas em 12
       nós (6º–11, 121 § 2º IX, 298 p.u.…); "Vigência" e "(Vigência)" misturados; ordinal "1o"
